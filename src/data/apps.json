@@ -7,8 +7,7 @@
       "platforms": ["Windows", "MacOS", "iOS", "Android"],
       "filters": ["desktop", "mobile", "open-source"],
       "tags": ["browser", "privacy", "open-source"],
-      "icon": "simple-icons:brave",
-      "color": "#FB542B"
+      "icon": "thesvg-color:brave"
     },
     {
       "name": "Anytype",
@@ -17,8 +16,7 @@
       "platforms": ["Windows", "MacOS", "iOS", "Android"],
       "filters": ["desktop", "mobile", "open-source"],
       "tags": ["productivity", "open-source"],
-      "icon": "simple-icons:anytype",
-      "color": "#FF6A7B"
+      "icon": "thesvg-color:anytype"
     },
     {
       "name": "Bitwarden",
@@ -27,8 +25,7 @@
       "platforms": ["Windows", "MacOS", "iOS", "Android"],
       "filters": ["desktop", "mobile","open-source"],
       "tags": ["security","open-source"],
-      "icon": "simple-icons:bitwarden",
-      "color": "#175DDC"
+      "icon": "thesvg-color:bitwarden"
     },
     {
       "name": "Zed",
@@ -38,8 +35,17 @@
       "platforms": ["Windows", "MacOS"],
       "filters": ["desktop","open-source"],
       "tags": ["development", "open-source"],
-      "icon": "simple-icons:zedindustries",
-      "color": "#084CCF"
+      "icon": "thesvg-color:zed-industries"
+    },
+    {
+      "name": "mise-en-place",
+      "description": "Polyglot dev tool manager. Installs and pins per-project runtime versions (Node, Python, Go, Rust, ...), handles env vars and tasks.",
+      "url": "https://mise.jdx.dev",
+      "github": "https://github.com/jdx/mise",
+      "platforms": ["Windows", "MacOS", "Linux"],
+      "filters": ["desktop", "open-source"],
+      "tags": ["development", "open-source"],
+      "icon": "local:mise"
     },
     {
       "name": "GIMP",
@@ -48,8 +54,7 @@
       "platforms": ["Windows", "MacOS"],
       "filters": ["desktop", "open-source"],
       "tags": ["design","open-source"],
-      "icon": "simple-icons:gimp",
-      "color": "#8C8073"
+      "icon": "thesvg-color:gimp"
     },
     {
       "name": "Inkscape",
@@ -58,8 +63,7 @@
       "platforms": ["Windows", "MacOS"],
       "filters": ["desktop", "open-source"],
       "tags": ["design","open-source"],
-      "icon": "simple-icons:inkscape",
-      "color": "#000000"
+      "icon": "thesvg-color:inkscape"
     },
     {
       "name": "Motrix",
@@ -80,13 +84,13 @@
       "icon": "tabler:messages"
     },
     {
-      "name": "KeepingYouAwake",
-      "description": "Prevents your Mac from going to sleep.",
-      "url": "https://keepingyouawake.app",
+      "name": "Vorssaint",
+      "description": "Menu bar toolkit for macOS. Volume mixer, system monitor, keep-awake, window switcher and more in one place.",
+      "url": "https://github.com/vorssaint/vorssaint-utils",
       "platforms": ["MacOS"],
       "filters": ["desktop", "open-source"],
       "tags": ["productivity", "open-source"],
-      "icon": "tabler:coffee"
+      "icon": "local:vorssaint"
     },
     {
       "name": "Thaw",
@@ -98,41 +102,13 @@
       "icon": "tabler:layout-navbar"
     },
     {
-      "name": "Dot",
-      "description": "Productivity companion that helps you stay focused and organized.",
-      "url": "https://www.trydot.app/",
+      "name": "Tinycast",
+      "description": "Tiny, native macOS launcher. A lighter, open-source take on Raycast with fuzzy app search, a calculator and clipboard history.",
+      "url": "https://github.com/abue-ammar/tinycast",
       "platforms": ["MacOS"],
-      "filters": ["desktop"],
-      "tags": ["productivity"],
-      "icon": "tabler:circle-dot"
-    },
-    {
-      "name": "Shottr",
-      "description": "Screenshot tool. Fast and feature-rich for capturing and annotating screenshots.",
-      "url": "https://shottr.cc",
-      "platforms": ["MacOS"],
-      "filters": ["desktop"],
-      "tags": ["utility"],
-      "icon": "tabler:screenshot"
-    },
-    {
-      "name": "Raycast",
-      "description": "Enhanced spotlight tool. Indispensable for quick access to everything on macOS.",
-      "url": "https://raycast.com",
-      "platforms": ["MacOS", "Windows"],
-      "filters": ["desktop"],
-      "tags": ["productivity"],
-      "icon": "simple-icons:raycast",
-      "color": "#FF6363"
-    },
-    {
-      "name": "SyMenu",
-      "description": "Portable tool collection.",
-      "url": "https://www.ugmfree.it",
-      "platforms": ["Windows"],
-      "filters": ["desktop"],
-      "tags": ["utility"],
-      "icon": "tabler:menu-2"
+      "filters": ["desktop", "open-source"],
+      "tags": ["productivity", "open-source"],
+      "icon": "local:tinycast"
     },
     {
       "name": "Playnite",
@@ -144,14 +120,6 @@
       "icon": "tabler:device-gamepad-2"
     },
     {
-      "name": "Safari",
-      "description": "Stock browser on iOS and macOS.",
-      "platforms": ["MacOS", "iOS"],
-      "filters": ["desktop", "mobile"],
-      "tags": ["browser"],
-      "icon": "simple-icons:safari"
-    },
-    {
       "name": "Kiwi Browser",
       "description": "Open-source browser with extension support. Great for running desktop extensions on Android.",
       "url": "https://kiwibrowser.com",
@@ -161,24 +129,13 @@
       "icon": "tabler:browser"
     },
     {
-      "name": "Lichess",
-      "description": "Chess platform. Free and open-source chess for learning and playing online.",
-      "url": "https://lichess.org",
-      "platforms": ["iOS", "Android"],
-      "filters": ["mobile", "open-source"],
-      "tags": ["gaming"],
-      "icon": "simple-icons:lichess",
-      "color": "#000000"
-    },
-    {
       "name": "EnteAuth",
       "description": "Open-source 2FA manager. Reliable and secure for all my two-factor authentication needs.",
       "url": "https://enteauth.com",
       "platforms": ["Windows", "MacOS", "iOS", "Android"],
       "filters": ["desktop", "mobile", "open-source"],
       "tags": ["security","open-source"],
-      "icon": "simple-icons:ente",
-      "color": "#00BC45"
+      "icon": "thesvg-color:ente"
     },
     {
       "name": "NetNewsWire",
@@ -215,17 +172,7 @@
       "platforms": ["Android"],
       "filters": ["mobile", "open-source"],
       "tags": ["utility","open-source"],
-      "icon": "simple-icons:fdroid",
-      "color": "#1976D2"
-    },
-    {
-      "name": "Reddit",
-      "description": "Stock Reddit client.",
-      "platforms": ["iOS"],
-      "filters": ["mobile"],
-      "tags": ["social"],
-      "icon": "simple-icons:reddit",
-      "color": "#FF4500"
+      "icon": "thesvg-color:f-droid"
     },
     {
       "name": "Termux",
@@ -236,25 +183,6 @@
       "tags": ["development","open-source"],
       "icon": "tabler:terminal-2",
       "color": "#000000"
-    },
-    {
-      "name": "Amaze File Manager",
-      "description": "Open-source file manager. Feature-rich and material design file manager for Android.",
-      "url": "https://github.com/TeamAmaze/AmazeFileManager",
-      "platforms": ["Android"],
-      "filters": ["mobile", "open-source"],
-      "tags": ["utility","open-source"],
-      "icon": "tabler:folders"
-    },
-    {
-      "name": "Spotify",
-      "description": "Music streaming service. My main platform for music and podcasts.",
-      "url": "https://spotify.com",
-      "platforms": ["Windows", "MacOS", "iOS", "Android"],
-      "filters": ["desktop", "mobile"],
-      "tags": ["entertainment", "music"],
-      "icon": "simple-icons:spotify",
-      "color": "#1ED760"
     }
   ]
 }

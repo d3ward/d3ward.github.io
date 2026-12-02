@@ -120,7 +120,7 @@
   {
     "id": "Famicomrade/Famicomrade.github.io",
     "name": "Banner Depot",
-    "logo": "simple-icons:github",
+    "logo": "thesvg:github",
     "url": "https://famicomrade.github.io/",
     "githuburl": "https://github.com/Famicomrade/Famicomrade.github.io",
     "tags": "Contributor,Web Project",

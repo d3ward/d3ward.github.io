@@ -39,11 +39,12 @@ const typeMeta = type ? typeConfig[type] : undefined;
 >
   {
     typeMeta && (
-      <div class="absolute top-3 right-3 z-10">
-        <span class="bg-base-200 text-base-content/60 flex items-center gap-1 rounded-full px-2 py-0.5 text-xs">
-          <Icon name={typeMeta.icon} class="h-3 w-3" />
-          {typeMeta.label}
-        </span>
+      <div
+        class="text-primary absolute top-3 right-3 z-10"
+        aria-label={typeMeta.label}
+        title={typeMeta.label}
+      >
+        <Icon name={typeMeta.icon} class="h-5 w-5" aria-hidden="true" />
       </div>
     )
   }
@@ -52,7 +53,7 @@ const typeMeta = type ? typeConfig[type] : undefined;
     tags.length > 0 && (
       <BadgeGroup>
         {tags.map((tag) => (
-          <Badge color="primary" size="sm">
+          <Badge color={tag === "archived" ? "warning" : "primary"} size="sm">
             {tag}
           </Badge>
         ))}

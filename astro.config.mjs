@@ -17,7 +17,8 @@ export default defineConfig({
       include: {
         tabler: ["*"], // Include all Tabler icons
         octicon: ["*"], // GitHub Octicons
-        "simple-icons": ["*"], // Brand/social icons
+        thesvg: ["*"], // Brand/social icons, monochrome (theme-adaptive via currentColor)
+        "thesvg-color": ["*"], // Same icons with their official brand colors baked in
       },
     }),
   ],

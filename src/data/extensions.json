@@ -5,16 +5,14 @@
       "description": "Adblocker. The most effective ad and tracker blocker, essential for fast and clean browsing.",
       "url": "https://github.com/gorhill/uBlock",
       "platform": ["macos", "windows", "android"],
-      "icon": "simple-icons:ublockorigin",
-      "color": "#800000"
+      "icon": "thesvg-color:ublock-origin"
     },
     {
       "name": "Bitwarden",
       "description": "Password manager. Seamless integration with my vault for auto-filling passwords everywhere.",
       "url": "https://bitwarden.com",
       "platform": ["macos", "windows", "android"],
-      "icon": "simple-icons:bitwarden",
-      "color": "#175DDC"
+      "icon": "thesvg-color:bitwarden"
     },
     {
       "name": "ViolentMonkey",
@@ -35,8 +33,7 @@
       "description": "Save pages and links directly to Anytype. Quick way to capture web content into my knowledge base.",
       "url": "https://anytype.io",
       "platform": ["macos"],
-      "icon": "simple-icons:anytype",
-      "color": "#FF6A7B"
+      "icon": "thesvg-color:anytype"
     },
     {
       "name": "NextNTP",

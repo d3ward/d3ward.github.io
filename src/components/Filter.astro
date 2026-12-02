@@ -62,15 +62,22 @@ const {
     const buttons = document.querySelectorAll("[data-filter]");
     if (buttons.length === 0) return;
 
+    const cleanups: (() => void)[] = [];
+
     buttons.forEach((button) => {
-      button.addEventListener("click", (e) => {
+      const onClick = (e: Event) => {
         e.preventDefault();
         const value =
-          (e.currentTarget as HTMLElement).getAttribute("data-filter") || "all";
+          (e.currentTarget as HTMLElement).getAttribute("data-filter") ||
+          "all";
         updateButtonStyles(buttons, value);
         applyFilter(value);
-      });
+      };
+      button.addEventListener("click", onClick);
+      cleanups.push(() => button.removeEventListener("click", onClick));
     });
+
+    return () => cleanups.forEach((fn) => fn());
   });
 </script>
 
