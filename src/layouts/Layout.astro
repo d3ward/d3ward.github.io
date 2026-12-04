@@ -124,6 +124,7 @@ const metadata = { ...defaultSEO, ...seo };
       import { initAOS } from "@scripts/aos";
       import { initEngine, destroyEngine } from "@scripts/filter-engine";
       import { initCounters } from "@scripts/counters";
+      import { initRipple } from "@scripts/ripple";
 
       withLifecycle(initAOS);
       withLifecycle(initCounters);
@@ -131,6 +132,7 @@ const metadata = { ...defaultSEO, ...seo };
         initEngine();
         return destroyEngine;
       });
+      withLifecycle(() => initRipple(".card"));
     </script>
   </body>
 </html>

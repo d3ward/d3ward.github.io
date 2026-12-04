@@ -218,6 +218,44 @@ body {
 }
 
 /* ============================================
+   RIPPLE EFFECT (card hover)
+   A cursor-tracking glow for `.card` components, in the same spirit as
+   the bento-stats ripple (see GSContainer/styles.css). Opt in per card
+   by rendering a `<span class="ripple" />` as its first child; the
+   `:has()` scoping below only touches cards that actually contain one,
+   so plain daisyUI cards elsewhere are unaffected.
+   ============================================ */
+.card:has(.ripple) {
+  overflow: hidden;
+}
+
+.card .ripple {
+  position: absolute;
+  z-index: -1;
+  width: 0;
+  height: 0;
+  border-radius: 100%;
+  background: var(--color-primary);
+  opacity: 0.1;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.7s,
+    padding-top 0.7s;
+  pointer-events: none;
+}
+
+.card:hover .ripple {
+  width: calc(100% * 2.25);
+  padding-top: calc(100% * 2.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card .ripple {
+    transition: none;
+  }
+}
+
+/* ============================================
    ANIMATIONS
    ============================================ */
 @keyframes bounce {
