@@ -262,20 +262,46 @@ As an active member of several communities, I enjoy giving back and extending my
 
     // Card highlight effect when passing through dot
     const dot = document.querySelector(".drop");
+    const lineContainer = document.getElementById("line-container");
+    const cards = document.querySelectorAll(".card");
+    const lastCard = cards[cards.length - 1];
+
     if (dot) {
       document.addEventListener("scroll", () => {
         const dotRect = dot.getBoundingClientRect();
         const dotCenterY = dotRect.top + dotRect.height / 2;
 
-        document.querySelectorAll(".card").forEach((card) => {
+        cards.forEach((card) => {
           const cardRect = card.getBoundingClientRect();
+          const isActive =
+            cardRect.top <= dotCenterY && cardRect.bottom >= dotCenterY;
 
-          if (cardRect.top <= dotCenterY && cardRect.bottom >= dotCenterY) {
-            card.classList.add("highlighted");
-          } else {
-            card.classList.remove("highlighted");
+          card.classList.toggle("highlighted", isActive);
+
+          if (isActive) {
+            // How far the dot has traveled through this card (0 at its top
+            // edge, 1 at its bottom) — drives the border segment's angle.
+            const progress =
+              (dotCenterY - cardRect.top) / (cardRect.bottom - cardRect.top);
+            const angle = Math.max(0, Math.min(1, progress)) * 360;
+            (card as HTMLElement).style.setProperty(
+              "--border-angle",
+              `${angle}deg`,
+            );
+            // Once a card's border has fully filled, keep it lit even after
+            // the dot moves past and the card loses "highlighted".
+            if (angle >= 360) {
+              card.classList.add("completed");
+            }
           }
         });
+
+        // Once scrolled past the last card there's nothing left to track —
+        // fade the line out instead of letting it float over the footer.
+        if (lastCard && lineContainer) {
+          const pastLastCard = dotCenterY > lastCard.getBoundingClientRect().bottom;
+          lineContainer.classList.toggle("line-container--hidden", pastLastCard);
+        }
       });
     }
   </script>
@@ -295,6 +321,11 @@ As an active member of several communities, I enjoy giving back and extending my
     left: calc(50% - 10px);
     z-index: -10;
     top: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  #line-container.line-container--hidden {
+    opacity: 0;
   }
 
   #cover-container {
@@ -343,11 +374,58 @@ As an active member of several communities, I enjoy giving back and extending my
   }
 
   .card {
+    position: relative;
     transition: 0.3s border ease-in;
   }
 
   .card.highlighted {
     border-color: var(--color-primary);
+  }
+
+  /* Progressive border fill — a conic-gradient ring masked down to just
+     the border band. The lit arc sweeps clockwise from the top and
+     completes the full border by the time the dot reaches the card's
+     bottom edge (--border-angle, set in the scroll handler, 0–360deg).
+     The radius is spelled out explicitly (matching --radius-box) rather
+     than left to `inherit`, and the mask clip boxes are spelled out too,
+     so the ring's corners round the same as the card's instead of
+     rendering as a sharp miter. */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 4px;
+    border-radius: var(--radius-box, 1rem);
+    background: conic-gradient(
+      var(--color-primary) var(--border-angle, 0deg),
+      transparent var(--border-angle, 0deg)
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
+  }
+
+  /* Stays lit once a card's border has fully filled, even after the dot
+     moves on and "highlighted" is removed. */
+  .card.highlighted::before,
+  .card.completed::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card::before {
+      transition: none;
+    }
   }
 
   /* SVG Icon ripple animation */
