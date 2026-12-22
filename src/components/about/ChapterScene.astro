@@ -1,0 +1,754 @@
+---
+/**
+ * Decorative scene for the empty side of an About timeline chapter (md+).
+ * Purely illustrative: everything here is aria-hidden and built from
+ * icons and plain shapes, floating on CSS animations.
+ */
+import { Icon } from "@icy/ui/components";
+import type { AboutScene } from "@data/about";
+
+export interface SceneStat {
+  label: string;
+  value: number;
+  icon: string;
+}
+
+interface Props {
+  kind: AboutScene;
+  side: "left" | "right";
+  /** Contribution numbers for the open source scene (count up on reach). */
+  stats?: SceneStat[];
+  /** Small extras floating around the stats panel. */
+  extras?: SceneStat[];
+}
+
+const { kind, side, stats = [], extras = [] } = Astro.props;
+const compact = new Intl.NumberFormat("en", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+// Contribution-style grid with a fixed, pseudo-random pattern (same on
+// every build) so the open source scene looks like real activity.
+const COLS = 16;
+const ROWS = 5;
+const cells = Array.from({ length: COLS * ROWS }, (_, i) => {
+  const n = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  const r = n - Math.floor(n);
+  return {
+    level: r < 0.35 ? 0 : r < 0.6 ? 1 : r < 0.8 ? 2 : r < 0.93 ? 3 : 4,
+    delay: ((i * 37) % 50) / 10,
+  };
+});
+
+const helloTiles = [
+  { icon: "tabler:palette", x: 6, y: 4, d: 0 },
+  { icon: "tabler:code", x: 78, y: 2, d: 1.2 },
+  { icon: "tabler:coffee", x: 84, y: 40, d: 0.6 },
+];
+
+// The greeting cycles through languages, starting where it all began.
+const GREETINGS = ["Salut!", "Ciao!", "Hello!", "Hola!", "Bonjour!"];
+const GREET_STEP = 2.4; // seconds each greeting stays up
+
+const orbitInner = ["tabler:bulb", "tabler:flask", "tabler:puzzle"];
+const orbitOuter = [
+  "tabler:device-gamepad-2",
+  "tabler:brand-github",
+  "tabler:rocket",
+  "tabler:heart",
+];
+---
+
+<div
+  class={`scene scene--${kind} _aos _aos-${side === "left" ? "right" : "left"}`}
+  aria-hidden="true"
+>
+  {
+    kind === "hello" && (
+      <div class="scene-stage">
+        <div class="hello-bubble float" style="--d: 0.3s">
+          <span
+            class="greet text-3xl font-bold"
+            style={`--count:${GREETINGS.length}; --step:${GREET_STEP}s`}
+          >
+            {GREETINGS.map((word, i) => (
+              <span style={`--i:${i}`}>{word}</span>
+            ))}
+          </span>
+          <span class="hello-wave">👋</span>
+        </div>
+
+        {/* Romania → Italy: a dot hops along the arc, Italy lights up. */}
+        <div class="journey float" style="--d: 1s">
+          <svg viewBox="0 0 260 96" class="journey-map">
+            <path class="journey-arc" d="M214 58 Q127 -6 46 58" />
+            <g
+              class="journey-pin journey-pin--from"
+              transform="translate(214 58)"
+            >
+              <circle r="5" />
+              <g transform="translate(-12 12)">
+                <rect width="8" height="16" fill="#002B7F" />
+                <rect x="8" width="8" height="16" fill="#FCD116" />
+                <rect x="16" width="8" height="16" fill="#CE1126" />
+              </g>
+              <text class="journey-label" x="-16" y="25" text-anchor="end">
+                Romania
+              </text>
+            </g>
+            <g class="journey-pin journey-pin--to" transform="translate(46 58)">
+              <circle class="journey-ping" r="5" />
+              <circle r="5" />
+              <g transform="translate(-12 12)">
+                <rect width="8" height="16" fill="#009246" />
+                <rect x="8" width="8" height="16" fill="#F1F2F1" />
+                <rect x="16" width="8" height="16" fill="#CE2B37" />
+              </g>
+              <text class="journey-label" x="16" y="25">
+                Italy
+              </text>
+            </g>
+            <circle class="journey-dot" r="5">
+              <animateMotion
+                dur="4s"
+                repeatCount="indefinite"
+                path="M214 58 Q127 -6 46 58"
+                keyPoints="0;0;1;1"
+                keyTimes="0;0.15;0.7;1"
+                calcMode="linear"
+              />
+            </circle>
+          </svg>
+        </div>
+        {helloTiles.map((t) => (
+          <span
+            class="scene-tile float"
+            style={`left:${t.x}%; top:${t.y}%; --d:${t.d}s`}
+          >
+            <Icon name={t.icon} class="size-6" />
+          </span>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    kind === "code" && (
+      <div class="scene-stage scene-stage--wide">
+        <div class="stats-card float" style="--d: 0s">
+          <p class="stats-head">
+            <Icon name="thesvg:github" class="size-4" />
+            github.com/d3ward
+          </p>
+          <dl class="stats-grid">
+            {stats.map((stat) => (
+              <div>
+                <dt>
+                  <Icon name={stat.icon} class="size-3.5" />
+                  {stat.label}
+                </dt>
+                <dd data-count={stat.value}>{compact.format(stat.value)}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="code-grid">
+            {cells.map((c) => (
+              <span class={`cell cell--${c.level}`} style={`--d:${c.delay}s`} />
+            ))}
+          </div>
+        </div>
+        {extras.map((extra, i) => (
+          <span
+            class="scene-chip float"
+            style={
+              i === 0
+                ? "right:-2%; top:4%; --d:0.8s"
+                : "left:-2%; bottom:6%; --d:1.6s"
+            }
+          >
+            <Icon name={extra.icon} class="size-4" />
+            <span data-count={extra.value}>{compact.format(extra.value)}</span>
+            {extra.label}
+          </span>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    kind === "work" && (
+      <div class="scene-stage">
+        <div class="window float" style="--d: 0s">
+          <div class="window-bar">
+            <i />
+            <i />
+            <i />
+            <span class="window-url">
+              <Icon name="tabler:lock" class="size-3" />
+            </span>
+          </div>
+          <div class="window-body">
+            <span class="line" style="--w: 70%; --d: 0s" />
+            <span class="line" style="--w: 90%; --d: 0.4s" />
+            <span class="line" style="--w: 55%; --d: 0.8s" />
+            <span class="line" style="--w: 80%; --d: 1.2s" />
+          </div>
+        </div>
+        <span
+          class="scene-tile scene-tile--accent float"
+          style="right:4%; top:6%; --d:0.7s"
+        >
+          <Icon name="tabler:shield-check" class="size-7" />
+        </span>
+        <span class="scene-tile float" style="left:4%; bottom:8%; --d:1.4s">
+          <Icon name="tabler:world-www" class="size-6" />
+        </span>
+        <span class="scene-chip float" style="right:8%; bottom:4%; --d:0.2s">
+          <Icon name="tabler:git-commit" class="size-4" />
+          shipped
+        </span>
+      </div>
+    )
+  }
+
+  {
+    kind === "orbit" && (
+      <div class="scene-stage orbit">
+        <span class="orbit-core">
+          <Icon name="tabler:sparkles" class="size-8" />
+        </span>
+        <div class="orbit-ring orbit-ring--inner">
+          {orbitInner.map((icon, i) => (
+            <span
+              class="orbit-item"
+              style={`--a:${(360 / orbitInner.length) * i}deg`}
+            >
+              <Icon name={icon} class="size-5" />
+            </span>
+          ))}
+        </div>
+        <div class="orbit-ring orbit-ring--outer">
+          {orbitOuter.map((icon, i) => (
+            <span
+              class="orbit-item"
+              style={`--a:${(360 / orbitOuter.length) * i + 20}deg`}
+            >
+              <Icon name={icon} class="size-5" />
+            </span>
+          ))}
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .scene {
+    display: none;
+  }
+
+  /* Only where there's an empty half to fill. */
+  @media (min-width: 768px) {
+    .scene {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      display: grid;
+      place-items: center;
+      width: calc(50% - var(--node-size) / 2 - 2rem);
+      pointer-events: none;
+    }
+
+    :global(.chapter--left) > .scene {
+      right: 0;
+    }
+
+    :global(.chapter--right) > .scene {
+      left: 0;
+    }
+  }
+
+  .scene-stage {
+    position: relative;
+    width: min(100%, 20rem);
+    aspect-ratio: 1;
+    max-height: 100%;
+  }
+
+  /* Shared bits ------------------------------------------------------ */
+
+  .float {
+    animation: scene-float 5s ease-in-out var(--d, 0s) infinite alternate;
+  }
+
+  @keyframes scene-float {
+    from {
+      translate: 0 -6px;
+      rotate: -2deg;
+    }
+    to {
+      translate: 0 8px;
+      rotate: 2deg;
+    }
+  }
+
+  .scene-tile,
+  .scene-chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 2px solid var(--color-base-300);
+    background: var(--color-base-100);
+    color: var(--color-primary);
+    box-shadow: 0 10px 24px -14px
+      color-mix(in oklab, var(--color-base-content) 40%, transparent);
+  }
+
+  .scene-tile {
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+  }
+
+  .scene-tile--accent {
+    width: 4rem;
+    height: 4rem;
+    border-color: transparent;
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  .scene-chip {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-base-content);
+  }
+
+  .scene-chip :global(svg) {
+    color: var(--color-primary);
+  }
+
+  /* Hello ------------------------------------------------------------- */
+
+  .hello-bubble {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: max-content;
+    transform: translate(-50%, -50%);
+    padding: 1rem 1.5rem;
+    border-radius: 1.5rem 1.5rem 1.5rem 0.4rem;
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+    box-shadow: 0 18px 40px -18px var(--color-primary);
+  }
+
+  /* Every greeting sits in the same grid cell (so the bubble is sized
+     by the longest one) and takes its turn fading up and out. */
+  .greet {
+    display: grid;
+    justify-items: center;
+  }
+
+  .greet > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    animation: scene-greet calc(var(--count) * var(--step)) ease-in-out
+      calc(var(--i) * var(--step)) infinite;
+  }
+
+  @keyframes scene-greet {
+    0% {
+      opacity: 0;
+      translate: 0 0.4em;
+    }
+    4%,
+    16% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    20%,
+    100% {
+      opacity: 0;
+      translate: 0 -0.4em;
+    }
+  }
+
+  .hello-bubble {
+    top: 42%;
+  }
+
+  .journey {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    bottom: 0;
+    padding: 0.5rem 0.75rem 0.25rem;
+    border: 2px solid var(--color-base-300);
+    border-radius: 1rem;
+    background: var(--color-base-100);
+  }
+
+  .journey-map {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .journey-arc {
+    fill: none;
+    stroke: color-mix(in oklab, var(--color-base-content) 25%, transparent);
+    stroke-width: 2;
+    stroke-dasharray: 4 6;
+    stroke-linecap: round;
+    animation: scene-march 1.2s linear infinite;
+  }
+
+  @keyframes scene-march {
+    to {
+      stroke-dashoffset: -10;
+    }
+  }
+
+  .journey-pin circle {
+    fill: var(--color-base-300);
+  }
+
+  .journey-pin--to circle {
+    fill: var(--color-primary);
+  }
+
+  .journey-label {
+    fill: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .journey-pin rect {
+    rx: 1.5;
+  }
+
+  .journey-dot {
+    fill: var(--color-primary);
+    stroke: var(--color-base-100);
+    stroke-width: 2;
+  }
+
+  /* Italy pings as the dot lands (70% of the 4s hop). */
+  .journey-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: scene-ping 4s ease-out infinite;
+  }
+
+  @keyframes scene-ping {
+    0%,
+    68% {
+      scale: 1;
+      opacity: 0;
+    }
+    70% {
+      scale: 1;
+      opacity: 0.6;
+    }
+    100% {
+      scale: 3.2;
+      opacity: 0;
+    }
+  }
+
+  .hello-wave {
+    display: inline-block;
+    font-size: 1.75rem;
+    transform-origin: 70% 70%;
+    animation: scene-wave 2.4s ease-in-out infinite;
+  }
+
+  @keyframes scene-wave {
+    0%,
+    60%,
+    100% {
+      rotate: 0deg;
+    }
+    10%,
+    30% {
+      rotate: 16deg;
+    }
+    20%,
+    40% {
+      rotate: -8deg;
+    }
+  }
+
+  /* Open source: quick contribution stats ------------------------------ */
+
+  .scene-stage--wide {
+    width: min(100%, 22rem);
+    aspect-ratio: auto;
+    padding: 2rem 0;
+  }
+
+  .stats-card {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 2px solid var(--color-base-300);
+    border-radius: 1rem;
+    background: var(--color-base-100);
+    box-shadow: 0 18px 40px -24px
+      color-mix(in oklab, var(--color-base-content) 45%, transparent);
+  }
+
+  .stats-head {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .stats-grid > div {
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.75rem;
+    background: var(--color-base-200);
+  }
+
+  .stats-grid dt {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+  }
+
+  .stats-grid dt :global(svg) {
+    color: var(--color-primary);
+  }
+
+  .stats-grid dd {
+    margin: 0.1rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .code-grid {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 4px;
+    width: 100%;
+  }
+
+  .cell {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: var(--color-base-200);
+  }
+
+  .cell--1 {
+    background: color-mix(in oklab, var(--color-primary) 25%, transparent);
+  }
+  .cell--2 {
+    background: color-mix(in oklab, var(--color-primary) 50%, transparent);
+  }
+  .cell--3 {
+    background: color-mix(in oklab, var(--color-primary) 75%, transparent);
+  }
+  .cell--4 {
+    background: var(--color-primary);
+  }
+
+  .cell:not(.cell--0) {
+    animation: scene-pulse 5s ease-in-out var(--d) infinite;
+  }
+
+  @keyframes scene-pulse {
+    0%,
+    80%,
+    100% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 0.35;
+    }
+  }
+
+  /* Work --------------------------------------------------------------- */
+
+  .window {
+    position: absolute;
+    inset: 18% 10% 20% 10%;
+    overflow: hidden;
+    border: 2px solid var(--color-base-300);
+    border-radius: 1rem;
+    background: var(--color-base-100);
+  }
+
+  .window-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 2px solid var(--color-base-300);
+  }
+
+  .window-bar i {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-base-300);
+  }
+
+  .window-url {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    height: 1.1rem;
+    margin-left: 0.5rem;
+    padding-left: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-base-200);
+    color: var(--color-success, var(--color-primary));
+  }
+
+  .window-body {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1.1rem 1rem;
+  }
+
+  /* Lines "type" in, hold, and clear, on a loop. */
+  .line {
+    height: 0.55rem;
+    width: var(--w);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    transform-origin: left;
+    animation: scene-type 4.8s ease-out var(--d) infinite;
+  }
+
+  .line:first-child {
+    background: color-mix(in oklab, var(--color-primary) 60%, transparent);
+  }
+
+  @keyframes scene-type {
+    0% {
+      scale: 0 1;
+    }
+    20%,
+    85% {
+      scale: 1 1;
+    }
+    100% {
+      scale: 0 1;
+    }
+  }
+
+  /* Beyond: things orbiting a spark ------------------------------------- */
+
+  .orbit-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+    box-shadow: 0 0 0 10px
+      color-mix(in oklab, var(--color-primary) 15%, transparent);
+  }
+
+  .orbit-ring {
+    --r: 6rem;
+    --spin: 24s;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
+    translate: -50% -50%;
+    border: 2px dashed var(--color-base-300);
+    border-radius: 50%;
+    animation: scene-spin var(--spin) linear infinite;
+  }
+
+  .orbit-ring--outer {
+    --r: 9rem;
+    --spin: 40s;
+    animation-direction: reverse;
+  }
+
+  .orbit-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -1.25rem;
+    border: 2px solid var(--color-base-300);
+    border-radius: 50%;
+    background: var(--color-base-100);
+    color: var(--color-primary);
+    transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)));
+  }
+
+  /* Keep the icons upright while their ring turns. */
+  .orbit-item :global(svg) {
+    animation: scene-spin var(--spin) linear infinite reverse;
+  }
+
+  .orbit-ring--outer .orbit-item :global(svg) {
+    animation-direction: normal;
+  }
+
+  @keyframes scene-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Show just "Ciao!" and the two pins, no hopping dot. */
+    .greet > span:nth-child(2) {
+      opacity: 1;
+    }
+
+    .journey-dot {
+      display: none;
+    }
+
+    .float,
+    .hello-wave,
+    .greet > span,
+    .journey-arc,
+    .journey-ping,
+    .cell,
+    .line,
+    .orbit-ring,
+    .orbit-item :global(svg) {
+      animation: none;
+    }
+  }
+</style>
