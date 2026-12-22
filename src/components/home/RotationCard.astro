@@ -1,0 +1,42 @@
+---
+import { Badge, BadgeGroup, Button, Card, Icon } from "@icy/ui/components";
+import { getEsaeItems } from "@utils/data";
+
+const rotation = getEsaeItems()
+  .filter((item) => item.rotation)
+  .slice(0, 5);
+---
+
+<Card
+  border={true}
+  class="bg-base-100 border-base-300 _aos-bottom relative h-full border-2"
+  bodyClass="gap-3"
+>
+  <span class="ripple"></span>
+  <h3 class="text-lg font-semibold">Current Rotation</h3>
+  <p class="text-base-content/80 text-sm">
+    The 5 apps I keep open the most, right now.
+  </p>
+  <BadgeGroup>
+    {
+      rotation.map((item) => (
+        <Badge size="md">
+          <Icon name={item.icon ?? "tabler:app-window"} class="h-4 w-4" />
+          {item.name}
+        </Badge>
+      ))
+    }
+  </BadgeGroup>
+
+  <div slot="actions" class="mt-auto">
+    <Button
+      href="/esae"
+      size="sm"
+      style="ghost"
+      iconEnd="tabler:arrow-right"
+      class="w-full"
+    >
+      See everything I use
+    </Button>
+  </div>
+</Card>

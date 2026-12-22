@@ -1,0 +1,24 @@
+---
+import { Badge, BadgeGroup, Card, Icon } from "@icy/ui/components";
+import { STACK_LANGUAGES } from "@data/stack";
+---
+
+<Card
+  border={true}
+  class="bg-base-100 border-base-300 _aos-bottom relative h-full border-2"
+  bodyClass="gap-3"
+>
+  <span class="ripple"></span>
+  <h3 class="text-lg font-semibold">Languages & Frameworks</h3>
+  <p class="text-base-content/80 text-sm">What I build with.</p>
+  <BadgeGroup>
+    {
+      STACK_LANGUAGES.map((lang) => (
+        <Badge size="md">
+          <Icon name={lang.icon} class="h-4 w-4" />
+          {lang.name}
+        </Badge>
+      ))
+    }
+  </BadgeGroup>
+</Card>

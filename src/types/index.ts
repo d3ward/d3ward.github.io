@@ -76,6 +76,7 @@ export interface EsaeItem {
   platforms: string[];
   filters: string[];
   groups: "app" | "service" | "extension";
+  rotation?: boolean;
 }
 
 // Re-export SEO types

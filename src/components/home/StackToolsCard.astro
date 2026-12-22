@@ -1,0 +1,28 @@
+---
+import { Badge, BadgeGroup, Card, Icon } from "@icy/ui/components";
+import { getStackTools } from "@data/stack";
+
+const tools = getStackTools();
+---
+
+<Card
+  border={true}
+  class="bg-base-100 border-base-300 _aos-bottom relative h-full border-2"
+  bodyClass="gap-3"
+>
+  <span class="ripple"></span>
+  <h3 class="text-lg font-semibold">Dev Tools</h3>
+  <p class="text-base-content/80 text-sm">
+    The open-source tools I reach for day to day.
+  </p>
+  <BadgeGroup>
+    {
+      tools.map((tool) => (
+        <Badge size="md">
+          <Icon name={tool.icon} class="h-4 w-4" />
+          {tool.name}
+        </Badge>
+      ))
+    }
+  </BadgeGroup>
+</Card>

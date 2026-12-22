@@ -7,7 +7,8 @@
       "platforms": ["Windows", "MacOS", "iOS", "Android"],
       "filters": ["desktop", "mobile", "open-source"],
       "tags": ["browser", "privacy", "open-source"],
-      "icon": "thesvg-color:brave"
+      "icon": "thesvg-color:brave",
+      "rotation": true
     },
     {
       "name": "Anytype",
@@ -16,7 +17,8 @@
       "platforms": ["Windows", "MacOS", "iOS", "Android"],
       "filters": ["desktop", "mobile", "open-source"],
       "tags": ["productivity", "open-source"],
-      "icon": "thesvg-color:anytype"
+      "icon": "thesvg-color:anytype",
+      "rotation": true
     },
     {
       "name": "Bitwarden",
@@ -25,7 +27,8 @@
       "platforms": ["Windows", "MacOS", "iOS", "Android"],
       "filters": ["desktop", "mobile","open-source"],
       "tags": ["security","open-source"],
-      "icon": "thesvg-color:bitwarden"
+      "icon": "thesvg-color:bitwarden",
+      "rotation": true
     },
     {
       "name": "Zed",
@@ -35,7 +38,8 @@
       "platforms": ["Windows", "MacOS"],
       "filters": ["desktop","open-source"],
       "tags": ["development", "open-source"],
-      "icon": "thesvg-color:zed-industries"
+      "icon": "thesvg-color:zed-industries",
+      "rotation": true
     },
     {
       "name": "mise-en-place",
@@ -45,7 +49,8 @@
       "platforms": ["Windows", "MacOS", "Linux"],
       "filters": ["desktop", "open-source"],
       "tags": ["development", "open-source"],
-      "icon": "local:mise"
+      "icon": "local:mise",
+      "rotation": true
     },
     {
       "name": "GIMP",

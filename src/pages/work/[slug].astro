@@ -1,0 +1,58 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { Icon } from "@icy/icon/components";
+import ProjectCard from "@components/home/ProjectCard.astro";
+import { COLLECTIONS } from "@data/collections";
+import { getProjectGridData } from "@utils/data";
+
+export function getStaticPaths() {
+  return COLLECTIONS.map((collection) => ({
+    params: { slug: collection.slug },
+    props: { collection },
+  }));
+}
+
+const { collection } = Astro.props;
+const { projects } = getProjectGridData();
+const related = collection.projectIds
+  .map((id) => projects.find((p) => p.id === id))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+---
+
+<Layout
+  seo={{
+    title: `d3ward - ${collection.title}`,
+    description: collection.blurb,
+    url: `https://d3ward.github.io/work/${collection.slug}`,
+  }}
+>
+  <section class="py-12 text-center">
+    <div class="container mx-auto max-w-4xl px-4">
+      <div
+        class="bg-base-200 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-lg"
+      >
+        <Icon name={collection.icon} class="h-9 w-9" />
+      </div>
+      <h1 class="mb-2 text-4xl font-bold">{collection.title}</h1>
+      <p class="text-base-content/80 mx-auto max-w-xl">{collection.blurb}</p>
+    </div>
+  </section>
+
+  <section class="pb-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          related.map((project) => (
+            <ProjectCard
+              name={project.name}
+              url={project.url}
+              logo={project.logo}
+              tags={project.tags}
+              githubData={project.githubData}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

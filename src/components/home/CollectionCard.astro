@@ -1,0 +1,44 @@
+---
+import { Badge, Button, Card, Icon } from "@icy/ui/components";
+import type { Collection } from "@data/collections";
+
+interface Props extends Collection {}
+
+const { slug, title, blurb, icon, projectIds } = Astro.props;
+---
+
+<Card
+  border={true}
+  class="bg-base-100 border-base-300 _aos-bottom relative h-full border-2 transition-shadow hover:shadow-lg"
+  bodyClass="gap-3"
+>
+  <span class="ripple"></span>
+
+  <div class="flex items-start gap-3">
+    <div
+      class="bg-base-200 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg"
+    >
+      <Icon name={icon} class="h-7 w-7" />
+    </div>
+    <div class="min-w-0 flex-1">
+      <h3 class="text-lg font-semibold">{title}</h3>
+      <Badge color="primary" size="sm" style="outline">
+        {projectIds.length} project{projectIds.length === 1 ? "" : "s"}
+      </Badge>
+    </div>
+  </div>
+
+  <p class="text-base-content/80 text-sm">{blurb}</p>
+
+  <div slot="actions" class="mt-auto">
+    <Button
+      href={`/work/${slug}`}
+      size="sm"
+      style="ghost"
+      iconEnd="tabler:arrow-right"
+      class="w-full"
+    >
+      View work
+    </Button>
+  </div>
+</Card>

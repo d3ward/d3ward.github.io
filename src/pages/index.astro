@@ -4,6 +4,7 @@ import { Hero } from "@icy/ui/components";
 import StatsGrid from "@components/home/StatsGrid.astro";
 import ProjectFilter from "@components/home/ProjectFilter.astro";
 import ProjectGrid from "@components/home/ProjectGrid.astro";
+import ProjectShowcase from "@components/home/ProjectShowcase.astro";
 ---
 
 <Layout
@@ -23,10 +24,20 @@ import ProjectGrid from "@components/home/ProjectGrid.astro";
   <!-- Divider -->
   <hr class="border-base-300 my-12" />
 
-  <!-- Projects Section -->
-  <section class="py-12 text-center">
+  <!-- Showcase Section -->
+  <section class="py-12">
     <div class="container mx-auto px-4">
-      <h2 class="mb-8 text-4xl font-bold">Projects</h2>
+      <ProjectShowcase />
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <hr class="border-base-300 my-12" />
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-12 text-center">
+    <div class="container mx-auto px-4">
+      <h2 class="mb-8 text-4xl font-bold">All Projects</h2>
 
       <!-- Filter Buttons -->
       <ProjectFilter />

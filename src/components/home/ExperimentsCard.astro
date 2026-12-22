@@ -1,0 +1,127 @@
+---
+import { Icon } from "@icy/ui/components";
+import { getProjectGridData } from "@utils/data";
+import { COLLECTIONS } from "@data/collections";
+import {
+  GRAVEYARD_EPITAPHS,
+  GRAVEYARD_FALLBACK_EPITAPH,
+  GRAVEYARD_TAGLINE,
+} from "@data/graveyard";
+
+const collectedIds = new Set(COLLECTIONS.flatMap((c) => c.projectIds));
+const { projects } = getProjectGridData();
+const leftovers = projects.filter((p) => !collectedIds.has(p.id));
+const track = [...leftovers, ...leftovers];
+---
+
+<div class="card bg-base-100 border-base-300 _aos-bottom overflow-hidden border-2 py-8">
+  <div class="mb-6 px-6 text-center">
+    <h3 class="text-lg font-semibold">The Graveyard 💀</h3>
+    <p class="text-base-content/80 text-sm">{GRAVEYARD_TAGLINE}</p>
+  </div>
+
+  <div class="graveyard-fade">
+    <div class="graveyard-track">
+      {
+        track.map((p) => (
+          <div class="tombstone">
+            <div class="bg-base-200 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl shadow-sm">
+              <Icon name={p.logo ?? "tabler:ghost"} class="h-8 w-8" />
+            </div>
+            <div class="tombstone-details">
+              <strong class="block text-sm font-semibold">{p.name}</strong>
+              <p class="text-base-content/70 text-xs">
+                {GRAVEYARD_EPITAPHS[p.id] ?? GRAVEYARD_FALLBACK_EPITAPH}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .graveyard-fade {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  .graveyard-track {
+    display: flex;
+    width: max-content;
+    gap: 2.5rem;
+    padding: 0 1.5rem;
+    animation: graveyard-scroll 32s linear infinite;
+  }
+
+  .graveyard-track:has(.tombstone:hover) {
+    animation-play-state: paused;
+  }
+
+  @keyframes graveyard-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .tombstone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .tombstone-details {
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+    left: 50%;
+    width: 11rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-box, 0.75rem);
+    background: var(--color-base-200);
+    border: 1px solid var(--color-base-300);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 0.5rem) scale(0.95);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+    z-index: 10;
+  }
+
+  .tombstone:hover .tombstone-details,
+  .tombstone:focus-within .tombstone-details {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  .tombstone:hover {
+    z-index: 20;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .graveyard-track {
+      animation: none;
+    }
+  }
+</style>

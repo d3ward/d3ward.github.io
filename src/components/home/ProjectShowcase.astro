@@ -1,0 +1,41 @@
+---
+import CollectionCard from "./CollectionCard.astro";
+import StackToolsCard from "./StackToolsCard.astro";
+import StackLanguagesCard from "./StackLanguagesCard.astro";
+import RotationCard from "./RotationCard.astro";
+import LifeOutsideCard from "./LifeOutsideCard.astro";
+import ExperimentsCard from "./ExperimentsCard.astro";
+import { COLLECTIONS } from "@data/collections";
+
+const [kiwi, scriptzToolz, techlore] = COLLECTIONS;
+---
+
+<div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+  <div class="lg:col-span-5">
+    <CollectionCard {...kiwi} />
+  </div>
+  <div class="lg:col-span-4">
+    <CollectionCard {...scriptzToolz} />
+  </div>
+  <div class="lg:col-span-3">
+    <CollectionCard {...techlore} />
+  </div>
+
+  <div class="lg:col-span-4">
+    <StackToolsCard />
+  </div>
+  <div class="lg:col-span-4">
+    <StackLanguagesCard />
+  </div>
+  <div class="lg:col-span-4">
+    <RotationCard />
+  </div>
+
+  <div class="lg:col-span-12">
+    <LifeOutsideCard />
+  </div>
+</div>
+
+<div class="mt-5">
+  <ExperimentsCard />
+</div>

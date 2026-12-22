@@ -1,0 +1,29 @@
+---
+import { Card, Icon } from "@icy/ui/components";
+import { LIFE_BLURB, LIFE_LINKS } from "@data/life";
+---
+
+<Card
+  border={true}
+  class="bg-base-100 border-base-300 _aos-bottom relative h-full border-2"
+  bodyClass="gap-3"
+>
+  <span class="ripple"></span>
+  <h3 class="text-lg font-semibold">Life Outside Code</h3>
+  <p class="text-base-content/80 text-sm">{LIFE_BLURB}</p>
+  <div class="mt-auto flex flex-wrap gap-3">
+    {
+      LIFE_LINKS.map((link) => (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-primary flex items-center gap-1 text-sm transition-colors"
+        >
+          <Icon name={link.icon} class="h-4 w-4" />
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</Card>
